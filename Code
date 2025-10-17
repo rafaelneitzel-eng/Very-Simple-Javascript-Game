@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, inicial-scale=1.0">
+  <title>Teste de Jogo(Clicker)</title>
+  <link href="style.css" rel="stylesheet" type="text/css" />
+</head>
+  <style>
+  body {
+      font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background-color: #ff0084;
+    }
+    .imagem-site {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 20px auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rpga(0, 0, 0, 0.1);  
+    }
+    .oculta {
+      display: none; /* Esconde a imagem por padrão */
+    }
+    .visivel {
+      display: block; 
+      max-width: 100%; 
+      height: auto; 
+      margin-top: 20px; 
+    }
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        background-color: #FFC0CB;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        margin: 10px;
+      }
+      button:hover {
+        background-color: #FFCBD9;
+      }
+    #CorRoxa { /* Estilo específico para o botão de melhoria */
+    padding: 10px 10px;
+    background-color: #9D00FF; /* Um tom de roxo */
+    border: 2px solid #000000; /* Borda roxa mais escura */
+    color: white;
+    position: absolute;
+    top: 50px;  /* Places the button 150 pixels from the top of the body */
+    left: 20px;  /* Places the button 50 pixels from the left of the body */
+    }
+    #CorRoxa:hover {
+    background-color: #000000; 
+    }
+    
+    #CorRosa { 
+    padding: 10px 10px;
+    background-color: #ff0084; 
+    border: 2px solid #000000; 
+    color: white;
+    position: absolute;
+    top: 75px;  
+    left: 20px;  
+    }
+    #CorRosa:hover {
+    background-color: #000000; 
+    } 
+
+    #CorVermelho { 
+    padding: 10px 10px;
+    background-color: #ff0000; 
+    border: 2px solid #000000; 
+    color: white;
+    position: absolute;
+    top: 100px;  
+    left: 20px;  
+    }
+    #CorVermelho:hover {
+    background-color: #000000; 
+    }
+
+    #CorLaranja { 
+    padding: 10px 10px;
+    background-color: #ff8000; 
+    border: 2px solid #000000; 
+    color: white;
+    position: absolute;
+    top: 125px;  
+    left: 20px;  
+    }
+    #CorLaranja:hover {
+    background-color: #000000; 
+    }
+    
+  </style>
+<body>
+   <h1>Teste de jogo</h1> 
+   <button id="CorRoxa"></button>
+   <button id="CorRosa"></button>
+   <button id="CorVermelho"></button>
+   <button id="CorLaranja"></button>
+   <button id="botaoDePontos">Receber pontos</button>
+   <p id="paragrafo-dinamico">Quantidade de pontos: </p>
+   <p id="PontosPorClique">Pontos por clique: 1</p>
+   <p id="valorBotao1">Preço: 10 pontos</p>
+   <button id="Melhoria">Recebe +1 por clique</button>
+   <script src="script.js"></script>
+   <p id="valorBotao2">Preço: 25 pontos</p>
+   <button id="Troca">Multiplica pontos por clique em 1.2x</button>
+  <script>
+    // script.js
+
+    // 1. Obtém referências aos elementos HTML
+    let pontos = 0;
+    let quantidadeDePontos = 1;
+    let precoBotaoI = 10;
+    let precoBotaoII = 25;
+    const botaoCorRoxa = document.getElementById('CorRoxa');
+    const botaoCorRosa = document.getElementById('CorRosa');
+    const botaoCorVermelho = document.getElementById('CorVermelho');
+    const botaoCorLaranja = document.getElementById('CorLaranja');
+    const botaoDePontos = document.getElementById('botaoDePontos');
+    const paragrafoDinamico = document.getElementById('paragrafo-dinamico');
+    const melhoria = document.getElementById('Melhoria');
+    const pontosPorClique = document.getElementById('PontosPorClique');
+    const troca = document.getElementById('Troca');
+    const valorBotao1 = document.getElementById('valorBotao1');
+    const valorBotao2 = document.getElementById('valorBotao2');
+
+    // 2. Adiciona um "ouvinte de evento" (event listener) ao botão
+    botaoCorRoxa.addEventListener('click', function() {
+        document.body.style.backgroundColor = '#9D00FF';
+    });
+    botaoCorRosa.addEventListener('click', function() {
+        document.body.style.backgroundColor = '#ff0084';
+    });
+    botaoCorVermelho.addEventListener('click', function() {
+        document.body.style.backgroundColor = '#ff0000';
+    });
+    botaoCorLaranja.addEventListener('click', function() {
+        document.body.style.backgroundColor = '#ff8000';
+    });
+
+
+    
+    botaoDePontos.addEventListener('click', function() {
+            pontos = pontos + quantidadeDePontos;
+            paragrafoDinamico.textContent = 'Quantidade de pontos: ' + pontos.toFixed(1);
+    });
+    melhoria.addEventListener('click', function() {
+           if (pontos >= precoBotaoI) {
+             quantidadeDePontos++
+             pontos = pontos - precoBotaoI;
+             precoBotaoI = precoBotaoI + 5;
+             paragrafoDinamico.textContent = 'Quantidade de pontos: ' + pontos.toFixed(1);
+             pontosPorClique.textContent = 'Pontos por clique: ' + quantidadeDePontos.toFixed(1);
+             valorBotao1.textContent = 'Preço: ' + precoBotaoI + ' pontos';
+           }
+    });
+    troca.addEventListener('click', function() {
+           if (pontos >= precoBotaoII) {
+             quantidadeDePontos = quantidadeDePontos * 1.2
+             pontos = pontos - precoBotaoII;
+             precoBotaoII = precoBotaoII + 100 + (quantidadeDePontos * 0.02);
+             paragrafoDinamico.textContent = 'Quantidade de pontos: ' + pontos.toFixed(1);
+             pontosPorClique.textContent = 'Pontos por clique: ' + quantidadeDePontos.toFixed(1);
+             valorBotao2.textContent = 'Preço: ' + precoBotaoII.toFixed(0) + ' pontos';
+           }
+    });
+    
+    </script>
+  </body>
+</html>
